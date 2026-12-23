@@ -1,0 +1,11 @@
+== RF | train [2019, 2020, 2021, 2022, 2023] | test [2024, 2025] ==
+Overall acc: 0.755   mIoU: 0.583   macro F1: 0.704
+sinif           IoU     F1     piksel
+su            0.570  0.726       4272
+orman         0.895  0.945     221124
+mera_kirac    0.445  0.616     229353
+yerlesim      0.202  0.336      39390
+ciplak        0.354  0.523     106986
+sulu_tarim    0.981  0.990      72588
+kuru_tarim    0.744  0.853     211087
+nadas         0.475  0.644      66196

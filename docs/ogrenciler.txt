@@ -1,0 +1,6 @@
+﻿Ders: Intro to Deep Learning
+Proje: Uydu Görüntülerinden Derin Öğrenme ile Tarım Arazisi Analizi
+
+Gruptaki öğrenciler:
+Beran Çağlı - 152120231074
+Buğra Ayrancı - 152120221055

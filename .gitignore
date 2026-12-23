@@ -1,0 +1,25 @@
+# Büyük veya yeniden üretilebilir dosyalar
+data/raw/
+data/labels/
+data/labels_v1/
+data/esri_cache/
+data/remote_cache/
+data/manual/**/chips/
+data/manual_remote/**/chips/
+data/*.log
+demo/cache/
+runs/**/*.pt
+runs/**/*.tif
+runs/**/*.png
+results/**/*.joblib
+outputs/
+__pycache__/
+node_modules/
+# Yerel çalışma dosyaları
+.claude/
+.council/
+CLAUDE.md
+PLAN.md
+docs/context.md
+gee_test.py
+~$*

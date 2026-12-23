@@ -1,0 +1,7 @@
+RGB değerlendirmesi (2025, test karoları; Esri görüntüsünün çekim tarihi bilinmiyor)
+
+yöntem       nokta  doğr.8  doğr.6  mIoU(zayıf)      su  orman mera_k yerles ciplak sulu_t kuru_t  nadas
+s2_22ch        154   0.669   0.708        0.780    0.87   0.84   0.42   0.39   0.38   0.85   0.70   0.73
+rgb_s2         154   0.513   0.636        0.561    0.47   0.71   0.34   0.41   0.20   0.81   0.51   0.41
+rgb_esri       154   0.461   0.643        0.335    0.50   0.67   0.56   0.42   0.40   0.41   0.29   0.39
+rgb_esri_cn    154   0.390   0.584        0.264    0.15   0.54   0.47   0.46   0.21   0.32   0.34   0.33

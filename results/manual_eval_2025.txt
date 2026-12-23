@@ -1,0 +1,14 @@
+Elle etiketlenmiş nokta sayısı: 124 (yıl 2025, 'emin değilim' hariç)
+
+8 sınıf (zayıf etiket = eğitimde kullanılan otomatik etiket):
+yöntem    doğruluk  makro F1      su  orman mera_k yerles ciplak sulu_t kuru_t  nadas
+weak         0.548     0.546    0.92   0.63   0.32   0.42   0.38   0.56   0.71   0.43
+rf           0.565     0.529    0.89   0.83   0.24   0.35   0.31   0.67   0.62   0.32
+unet         0.548     0.558    0.96   0.54   0.37   0.52   0.40   0.62   0.61   0.44
+
+Birleşik 6 sınıf (tarım tek sınıf, Dynamic World ile adil karşılaştırma):
+yöntem    doğruluk  makro F1
+weak         0.597     0.561
+dw           0.597     0.561
+rf           0.621     0.552
+unet         0.605     0.586

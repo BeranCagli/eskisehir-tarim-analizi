@@ -1,0 +1,13 @@
+Genelleme testi: eğitim bölgesi dışı, elle etiketli noktalar (2025)
+
+== cukurova: 43 nokta
+  U-Net 8 sınıf          0.349 [0.209, 0.488]
+  U-Net 6 sınıf          0.372 [0.233, 0.512]
+  Dynamic World 6 sınıf  0.442 [0.302, 0.581]
+  U-Net sınıf F1: su 0.67, orman 0.54, mera_kirac 0.00, yerlesim 0.31, ciplak 0.00, sulu_tarim 0.00, kuru_tarim 0.00, nadas 0.31
+
+== konya: 43 nokta
+  U-Net 8 sınıf          0.651 [0.512, 0.791]
+  U-Net 6 sınıf          0.698 [0.558, 0.837]
+  Dynamic World 6 sınıf  0.767 [0.628, 0.884]
+  U-Net sınıf F1: orman 0.00, mera_kirac 0.00, yerlesim 0.61, ciplak 0.67, sulu_tarim 0.83, kuru_tarim 0.57, nadas 0.00

@@ -1,0 +1,11 @@
+== U-Net RGB | test_spatial [2019, 2020, 2021, 2022, 2023] ==
+Overall acc: 0.725   mIoU: 0.586   macro F1: 0.726
+sinif           IoU     F1     piksel
+su            0.720  0.837      38799
+orman         0.619  0.764    2159565
+mera_kirac    0.525  0.688    2378134
+yerlesim      0.539  0.701     339378
+ciplak        0.453  0.624     986958
+sulu_tarim    0.875  0.933     759871
+kuru_tarim    0.642  0.782    2187018
+nadas         0.312  0.476     635815

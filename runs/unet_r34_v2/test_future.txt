@@ -1,0 +1,11 @@
+== U-Net resnet34 | test_future [2024, 2025] ==
+Overall acc: 0.876   mIoU: 0.776   macro F1: 0.867
+sinif           IoU     F1     piksel
+su            0.850  0.919      17091
+orman         0.896  0.945     882917
+mera_kirac    0.701  0.824     917779
+yerlesim      0.610  0.758     157287
+ciplak        0.601  0.751     428901
+sulu_tarim    0.989  0.994     290812
+kuru_tarim    0.851  0.919     844893
+nadas         0.708  0.829     264854

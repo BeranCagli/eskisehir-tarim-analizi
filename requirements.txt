@@ -1,0 +1,17 @@
+# PyTorch (CUDA 12.6): pip install torch torchvision --index-url https://download.pytorch.org/whl/cu126
+torch>=2.6
+torchvision
+segmentation-models-pytorch==0.6.0
+numpy
+scikit-learn
+joblib
+rasterio
+pyproj
+shapely
+pillow
+matplotlib
+earthengine-api
+fastapi
+uvicorn
+python-multipart
+python-docx

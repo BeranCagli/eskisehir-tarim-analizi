@@ -1,0 +1,22 @@
+{
+  "name": "unet_r34_v2",
+  "encoder": "resnet34",
+  "no_pretrained": false,
+  "train_years": [
+    2019,
+    2020,
+    2021,
+    2022,
+    2023
+  ],
+  "future_years": [
+    2024,
+    2025
+  ],
+  "epochs": 40,
+  "batch_size": 16,
+  "lr": 0.0005,
+  "samples_per_tile": 16,
+  "workers": 4,
+  "max_steps": 0
+}

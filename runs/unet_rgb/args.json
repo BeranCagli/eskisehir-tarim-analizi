@@ -1,0 +1,19 @@
+{
+  "name": "unet_rgb",
+  "train_years": [
+    2019,
+    2020,
+    2021,
+    2022,
+    2023
+  ],
+  "future_years": [
+    2024,
+    2025
+  ],
+  "epochs": 30,
+  "batch_size": 16,
+  "lr": 0.0005,
+  "workers": 6,
+  "max_steps": 0
+}

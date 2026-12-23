@@ -1,0 +1,11 @@
+== RF | train [2025] | val [2025] ==
+Overall acc: 0.690   mIoU: 0.465   macro F1: 0.616
+sinif           IoU     F1     piksel
+su            0.257  0.409        420
+orman         0.761  0.864      75928
+mera_kirac    0.409  0.580     111069
+yerlesim      0.251  0.402      15780
+ciplak        0.408  0.580      85306
+sulu_tarim    0.406  0.577       6777
+kuru_tarim    0.700  0.824      98699
+nadas         0.528  0.691      56407

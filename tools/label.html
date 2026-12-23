@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arazi Etiketleme</title>
+<style>
+  :root { --bg: #f6f5f2; --fg: #1d1d1b; --muted: #6b6a66; --card: #fff; --line: #dedcd6; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #181816; --fg: #ecebe7; --muted: #9b9a95; --card: #23231f; --line: #3a3a35; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.45 system-ui, sans-serif; background: var(--bg); color: var(--fg); }
+  main { max-width: 900px; margin: 0 auto; padding: 16px; }
+  header { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  h1 { font-size: 20px; margin: 0; }
+  .progress { color: var(--muted); }
+  .bar { height: 6px; background: var(--line); border-radius: 3px; margin: 8px 0 16px; overflow: hidden; }
+  .bar > div { height: 100%; background: #1a9850; width: 0; transition: width .2s; }
+  .chips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  figure { margin: 0; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 6px; }
+  figcaption { font-size: 13px; color: var(--muted); margin-bottom: 4px; }
+  .chip { position: relative; }
+  .chip img { width: 100%; display: block; image-rendering: pixelated; border-radius: 4px; }
+  .chip::before, .chip::after { content: ""; position: absolute; background: #ff2bd6; }
+  .chip::before { left: 50%; top: 38%; height: 24%; width: 2px; transform: translateX(-1px); }
+  .chip::after { top: 50%; left: 38%; width: 24%; height: 2px; transform: translateY(-1px); }
+  .meta { margin: 10px 0; color: var(--muted); font-size: 13px; }
+  .meta a { color: inherit; }
+  .classes { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px; }
+  .classes button { display: flex; gap: 8px; align-items: flex-start; text-align: left; padding: 8px 10px;
+    border: 2px solid var(--line); border-radius: 8px; background: var(--card); color: var(--fg); cursor: pointer; font: inherit; }
+  .classes button.selected { border-color: var(--fg); }
+  .swatch { width: 14px; height: 14px; border-radius: 3px; flex: none; margin-top: 3px; }
+  .key { font-weight: 600; }
+  .hint { display: block; font-size: 12px; color: var(--muted); }
+  nav { display: flex; gap: 8px; margin-top: 14px; }
+  nav button { padding: 8px 14px; border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: var(--fg); cursor: pointer; font: inherit; }
+  @media (max-width: 600px) { .chips { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Arazi etiketleme</h1>
+    <span class="progress" id="progress"></span>
+  </header>
+  <div class="bar"><div id="bar"></div></div>
+
+  <div class="chips">
+    <figure><figcaption>İlkbahar (Nisan–Mayıs), gerçek renk</figcaption><div class="chip"><img id="spring" alt="İlkbahar"></div></figure>
+    <figure><figcaption>Yaz (Temmuz–Ağustos), gerçek renk</figcaption><div class="chip"><img id="summer" alt="Yaz"></div></figure>
+    <figure><figcaption>Yaz, kızılötesi (canlı bitki kırmızı)</figcaption><div class="chip"><img id="false" alt="Yaz kızılötesi"></div></figure>
+  </div>
+  <div class="meta" id="meta"></div>
+
+  <div class="classes" id="classes"></div>
+  <nav>
+    <button id="prev">← Önceki</button>
+    <button id="next">Sonraki →</button>
+    <button id="nextEmpty">Etiketsiz ilk noktaya git</button>
+  </nav>
+  <p class="meta">Kısayollar: 1–8 sınıf, 9 emin değilim, ← → gezinme. Yalnızca artı işaretinin merkezindeki pikseli etiketle.</p>
+  <p class="meta">Kurallar: Merkezdeki 10×10 m'lik alanın çoğunu kaplayan şeyi seç. Ağaçlar baskınsa (bahçe, meyvelik dahil) Orman; bina, ev, avlu ise Yerleşim; sebze bahçesi ya da yazın yeşil olan tarla ise Sulu tarım. Merkez iki farklı şeyin sınırındaysa 9.</p>
+</main>
+<script>
+const NAMES = {
+  su: ["Su", "Göl, gölet, nehir"],
+  orman: ["Orman / ağaçlık", "Ağaç tacı baskın: koru, ağaçlandırma, meyve bahçesi"],
+  mera_kirac: ["Mera / kıraç", "Seyrek bitki, ekilmeyen doğal alan"],
+  yerlesim: ["Yerleşim / sanayi", "Bina, yol, fabrika"],
+  ciplak: ["Çıplak", "Kaya, taş ocağı, inşaat alanı"],
+  sulu_tarim: ["Sulu tarım", "Yazın yeşil tarla (kızılötesinde kırmızı)"],
+  kuru_tarim: ["Kuru tarım", "İlkbaharda yeşil, yazın sarı/hasat edilmiş"],
+  nadas: ["Nadas", "Tarla düzeni var ama iki mevsim de çıplak"],
+};
+let state, idx = 0;
+
+async function load() {
+  state = await (await fetch("/api/state")).json();
+  const opts = [...state.classes.map((c, i) => ({ value: c, key: i + 1, color: state.colors[i], name: NAMES[c][0], hint: NAMES[c][1] })),
+                { value: "belirsiz", key: 9, color: "transparent", name: "Emin değilim", hint: "Bu nokta değerlendirmeye girmez" }];
+  document.getElementById("classes").innerHTML = opts.map(o =>
+    `<button data-value="${o.value}"><span class="swatch" style="background:${o.color};border:1px solid var(--line)"></span>
+     <span><span class="key">${o.key}</span> ${o.name}<span class="hint">${o.hint}</span></span></button>`).join("");
+  document.querySelectorAll(".classes button").forEach(b => b.onclick = () => setLabel(b.dataset.value));
+  idx = Math.max(0, state.points.findIndex(p => !(p.id in state.labels)));
+  render();
+}
+
+function render() {
+  const p = state.points[idx];
+  const pad = String(p.id).padStart(4, "0");
+  for (const k of ["spring", "summer", "false"]) document.getElementById(k).src = `/chips/${pad}_${k}.png`;
+  const done = Object.keys(state.labels).length;
+  document.getElementById("progress").textContent = `Nokta ${idx + 1} / ${state.points.length} · ${done} etiketlendi`;
+  document.getElementById("bar").style.width = `${100 * done / state.points.length}%`;
+  document.getElementById("meta").innerHTML =
+    `${p.lat}, ${p.lon} · <a href="https://www.google.com/maps/@${p.lat},${p.lon},400m/data=!3m1!1e3" target="_blank" rel="noopener">Yüksek çözünürlükte bak (Google Maps)</a>`;
+  const current = state.labels[p.id];
+  document.querySelectorAll(".classes button").forEach(b => b.classList.toggle("selected", b.dataset.value === current));
+}
+
+async function setLabel(value) {
+  const p = state.points[idx];
+  state.labels[p.id] = value;
+  await fetch("/api/label", { method: "POST", body: JSON.stringify({ id: p.id, label: value }) });
+  if (idx < state.points.length - 1) idx++;
+  render();
+}
+
+document.getElementById("prev").onclick = () => { if (idx > 0) { idx--; render(); } };
+document.getElementById("next").onclick = () => { if (idx < state.points.length - 1) { idx++; render(); } };
+document.getElementById("nextEmpty").onclick = () => {
+  const i = state.points.findIndex(p => !(p.id in state.labels));
+  if (i >= 0) { idx = i; render(); }
+};
+document.addEventListener("keydown", e => {
+  if (e.key >= "1" && e.key <= "8") setLabel(state.classes[+e.key - 1]);
+  else if (e.key === "9") setLabel("belirsiz");
+  else if (e.key === "ArrowLeft") document.getElementById("prev").click();
+  else if (e.key === "ArrowRight") document.getElementById("next").click();
+});
+load();
+</script>
+</body>
+</html>

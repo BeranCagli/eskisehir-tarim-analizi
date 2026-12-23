@@ -1,0 +1,11 @@
+== U-Net resnet34 | test_spatial [2019, 2020, 2021, 2022, 2023] ==
+Overall acc: 0.887   mIoU: 0.786   macro F1: 0.876
+sinif           IoU     F1     piksel
+su            0.813  0.897      38799
+orman         0.893  0.943    2159565
+mera_kirac    0.714  0.833    2378134
+yerlesim      0.615  0.762     339378
+ciplak        0.639  0.780     986958
+sulu_tarim    0.969  0.984     759871
+kuru_tarim    0.866  0.928    2187018
+nadas         0.781  0.877     635815

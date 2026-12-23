@@ -1,0 +1,26 @@
+Elle etiketlenmiş nokta sayısı: 154 (yıl 2025, yarı: test, 'emin değilim' hariç)
+
+8 sınıf (weak = eğitimde kullanılan otomatik etiket; etiketlemediği nokta yanlış sayılır):
+yöntem             doğruluk  makro F1      su  orman mera_k yerles ciplak sulu_t kuru_t  nadas
+weak:labels_v1        0.571     0.544    0.80   0.61   0.29   0.37   0.27   0.69   0.70   0.63
+weak:labels           0.636     0.597    0.80   0.87   0.31   0.37   0.27   0.83   0.70   0.63
+rf                    0.571     0.518    0.77   0.81   0.26   0.19   0.10   0.83   0.61   0.57
+unet:unet_r34         0.571     0.543    0.83   0.58   0.34   0.38   0.11   0.71   0.71   0.68
+unet:unet_r34_v2      0.669     0.647    0.87   0.84   0.42   0.39   0.38   0.85   0.70   0.73
+
+Birleşik 6 sınıf (tarım tek sınıf, Dynamic World ile adil karşılaştırma):
+yöntem             doğruluk  makro F1
+dw                    0.610     0.514
+weak:labels_v1        0.610     0.514
+weak:labels           0.675     0.569
+rf                    0.617     0.482
+unet:unet_r34         0.610     0.504
+unet:unet_r34_v2      0.708     0.624
+
+8 sınıf doğruluk, %95 bootstrap aralığı ve 'unet:unet_r34_v2' ile fark (2000 tekrar, eşleştirilmiş):
+yöntem             doğruluk      %95 aralık    fark   fark %95 aralık
+weak:labels_v1        0.571 [0.494, 0.643]  +0.097 [+0.045, +0.156]
+weak:labels           0.636 [0.558, 0.708]  +0.032 [-0.013, +0.078]
+rf                    0.571 [0.494, 0.649]  +0.097 [+0.032, +0.169]
+unet:unet_r34         0.571 [0.494, 0.649]  +0.097 [+0.045, +0.149]
+unet:unet_r34_v2      0.669 [0.591, 0.740] 
