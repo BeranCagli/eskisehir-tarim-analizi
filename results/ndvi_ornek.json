@@ -1,0 +1,36 @@
+{
+  "yil": 2023,
+  "not": "piksel ortancası, eğitim karoları",
+  "sulu_tarim": {
+    "ilkbahar_kirmizi": 0.163,
+    "ilkbahar_nir": 0.222,
+    "yaz_kirmizi": 0.046,
+    "yaz_nir": 0.427,
+    "ilkbahar_ndvi": 0.131,
+    "yaz_ndvi": 0.812
+  },
+  "kuru_tarim": {
+    "ilkbahar_kirmizi": 0.075,
+    "ilkbahar_nir": 0.346,
+    "yaz_kirmizi": 0.222,
+    "yaz_nir": 0.327,
+    "ilkbahar_ndvi": 0.633,
+    "yaz_ndvi": 0.182
+  },
+  "nadas": {
+    "ilkbahar_kirmizi": 0.178,
+    "ilkbahar_nir": 0.255,
+    "yaz_kirmizi": 0.2,
+    "yaz_nir": 0.268,
+    "ilkbahar_ndvi": 0.175,
+    "yaz_ndvi": 0.138
+  },
+  "orman": {
+    "ilkbahar_kirmizi": 0.076,
+    "ilkbahar_nir": 0.247,
+    "yaz_kirmizi": 0.078,
+    "yaz_nir": 0.27,
+    "ilkbahar_ndvi": 0.528,
+    "yaz_ndvi": 0.551
+  }
+}
